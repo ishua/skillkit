@@ -32,10 +32,11 @@ Other root files:
 
 ## Skills
 
-| Skill  | What it does                                             | Harness support |
-|--------|----------------------------------------------------------|-----------------|
-| `notes`| Routes captured findings into per-project outboxes       | opencode        |
-| `focus`| Consolidates tasks from configured sources into one list | markdown-only   |
+| Skill        | What it does                                             | Harness support   |
+|--------------|----------------------------------------------------------|-------------------|
+| `notes`      | Routes captured findings into per-project outboxes       | opencode          |
+| `focus`      | Consolidates tasks from configured sources into one list | markdown-only     |
+| `agent-edit` | Edits AGENTS.md, SKILL.md, prompts via an approved loop  | markdown-only, pi |
 
 - `notes` is a TypeScript plugin installed via a declarative manifest.
 - `focus` is a markdown-only skill invoked explicitly via `/skill:focus` and

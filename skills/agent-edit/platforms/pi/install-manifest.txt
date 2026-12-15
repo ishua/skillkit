@@ -1,0 +1,4 @@
+# Install manifest for the agent-edit skill (pi platform)
+# Destination base: ~/.pi/agent/ (override with PI_CONFIG_DIR if supported)
+../../SKILL.md::skills/agent-edit/SKILL.md
+../../VERSION::skills/agent-edit/VERSION
