@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+### Changed
+### Fixed
+### Removed
+
+---
+
+## [0.1.0] — 2026-12-15
+
+### Added
 
 - `agent-edit` skill: authors, edits, and improves agent-facing files
   (AGENTS.md, SKILL.md, command prompt templates) through a loop — map →
@@ -16,5 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 ### Fixed
 ### Removed
+
 
 ---
