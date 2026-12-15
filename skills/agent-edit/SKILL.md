@@ -23,19 +23,29 @@ One owner-approved change at a time.
    is a defect to fix, not to leave to "the stricter rule wins".
 2. Gather facts read-only; mark every unknown fact with "?" and ask the
    owner; never invent a fact.
-3. Draft the change by the drafting rules below.
-4. Run the self-check; show its verdict together with the submission.
-5. Submit the change in the submission format; wait for the owner.
-6. On remarks: fix and resubmit the same change, full text again.
-7. On "ok": apply — write the approved texts verbatim into the files.
-8. Next change: return to step 3; apply every lesson the owner has already
-   given to each next proposal without a repeated explanation.
+3. Check necessity: when existing instructions already cover the requested
+   behavior, find why they were not followed — do not add a new rule
+   beside an ignored one; a recommendation to change nothing is a valid
+   outcome.
+4. Draft the change by the drafting rules below.
+5. Run the self-check; show its verdict together with the submission.
+6. Submit the change in the submission format; wait for the owner.
+7. On remarks: fix and resubmit the same change, full text again.
+8. On "ok": apply — write the approved texts verbatim into the files.
+9. Verify the applied change: compare the files against their state
+   immediately before step 8. The difference must match exactly the
+   approved change. On a mismatch, stop and report to the owner.
+10. Next change: return to step 3; apply every lesson the owner has already
+    given to each next proposal without a repeated explanation.
 
 ## Submission format
 
 One change per submission; the owner confirms each before the next one.
-Three blocks, labels in the owner's conversation language («Сейчас» /
-«Будет» / «Зачем» for a Russian-speaking owner):
+One change is one logically coherent behavior change, even when it spans
+several files: all of its edits are shown and approved together;
+independent changes are separate submissions. Three blocks per place,
+labels in the owner's conversation language («Сейчас» / «Будет» /
+«Зачем» for a Russian-speaking owner):
 
 - **Now** — the current text of the exact place being changed, in the
   file's language and in the owner's language (one version when they are
