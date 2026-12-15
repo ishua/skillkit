@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 ### Changed
+### Fixed
+### Removed
+
+---
+
+## [0.1.1] — 2026-12-15
+
+### Added
+### Changed
 - Workflow: necessity check before drafting — when existing instructions
   already cover the requested behavior, find why they were not followed;
   a recommendation to change nothing is a valid outcome
@@ -20,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   submitted together, independent changes separately
 ### Fixed
 ### Removed
+
 
 ---
 
