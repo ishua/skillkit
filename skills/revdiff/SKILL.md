@@ -39,23 +39,29 @@ Notes:
 
 ## Step 2 — open the overlay
 
-Run the helper script from this skill's directory (resolve its absolute path at runtime):
+The overlay never opens on your own initiative. Before running anything:
+
+1. Explain what will be reviewed: what changed, which files, and what to look at.
+2. Ask the owner whether to open the review.
+3. Only after the owner's explicit go, run the helper script from this skill's directory (resolve
+   its absolute path at runtime):
 
 ```sh
-scripts/open-review.sh --follow -- \
+scripts/open-review.sh -- \
   --only docs/plans/auth-redesign.md \
   --description "plan after the scope discussion"
 ```
 
-- Pass `--follow` when the user asked to see the review now — it switches them to the overlay.
-  Presenting changes proactively: omit `--follow` (the overlay opens quietly on your session), then
-  say one line that the review is ready.
+- `--follow` only when the owner asked to see the review now — it switches them to the overlay.
+  Never add it on your own to grab their attention.
 - `--cwd DIR` (default: current directory) and `--pane left|right` (overlay one split pane, sibling
   stays live) are optional.
 
 The script checks the environment, resolves revdiff to an absolute path, opens the overlay with
-`--target "$AGTERM_SESSION_ID" --block`, and exits with revdiff's status. Its stdout ends with
-`annotations=<path>` when annotations were captured.
+`--target "$AGTERM_SESSION_ID" --block`, and exits with revdiff's status. Its stdout carries the
+result: the captured annotations are printed there, and the last line always states the outcome —
+`review closed (exit N): annotations captured (see above)` or `review closed (exit N): no
+annotations captured`.
 
 Manual fallback (when the script is not available), same mechanics — note the whole command is ONE
 argument because the overlay runs it via `sh -c`, and the overlay shell has the app's GUI PATH (no
@@ -70,16 +76,28 @@ agtermctl session overlay open \
 
 ## Step 3 — read the outcome
 
-- Exit `0` — the user closed the review with no annotations. Report one line and move on.
-- Exit `10` — annotations were captured. Read the `annotations=<path>` file printed by the script;
-  treat every annotation as a change request: apply the changes, do not argue or explain.
-- Exit other than `10` but the user says they annotated (e.g. the annotations were dropped at the
-  quit prompt) — recover them from the newest file under
-  `~/.config/revdiff/history/<cwd-basename>/`: revdiff auto-saves every review there on quit.
-- Anything else — the launch or the review failed. Diagnose with
-  `agtermctl session overlay result --target "$AGTERM_SESSION_ID" --json` (exit `127` = non-absolute
-  path; `1` with stderr = bad arguments) and `agtermctl session overlay text` to see what the
-  overlay rendered.
+Read the command's printed stdout, not the exit code: revdiff exits 0 even when annotations were
+saved via the quit prompt (observed live, twice) — the exit code does not signal annotations. The
+authoritative signal is the final line, which is always printed:
+
+- `review closed (exit N): annotations captured (see above)` — the annotations are above it, after
+  the `--- annotations ---` separator line. Read them and treat every one as a change request:
+  apply the changes, do not argue or explain.
+- `review closed (exit N): no annotations captured` — report one line and move on.
+
+The two source lines are alternatives, never both:
+
+- `annotations=<path>` — annotations were captured; their content follows after the
+  `--- annotations ---` separator line.
+- `recovered autosave: <file>` — the review exited without writing its annotation file, so the
+  script recovered the newest autosave of this review (revdiff autosaves every review on quit under
+  `~/.config/revdiff/history/<cwd-basename>/`) and printed it after the same separator. It names the
+  file it recovered.
+
+If the launch or the review failed (a non-zero status with nothing printed above it), diagnose with
+`agtermctl session overlay result --target "$AGTERM_SESSION_ID" --json` (exit `127` = non-absolute
+path; `1` with stderr = bad arguments) and `agtermctl session overlay text` to see what the overlay
+rendered.
 
 ## Pitfalls
 
@@ -93,3 +111,5 @@ agtermctl session overlay open \
    is running. Close with `agtermctl session overlay close --target "$AGTERM_SESSION_ID"`.
 5. `session text` / `session copy` read the pane UNDER the overlay; the overlay itself is read via
    `session overlay text` / `session overlay copy`.
+6. **Owner's explicit go first.** Opening the overlay without the owner's explicit confirmation
+   (Step 2) is a process violation, not a convenience.

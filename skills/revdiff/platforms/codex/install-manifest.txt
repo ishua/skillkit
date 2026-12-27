@@ -1,0 +1,5 @@
+# Install manifest for the revdiff skill (codex platform)
+# Destination base: ~/.o3-cli/o3_plugin_agent/codex/
+SKILL.md::skills/revdiff/SKILL.md
+../../VERSION::skills/revdiff/VERSION
+../../scripts/open-review.sh::skills/revdiff/scripts/open-review.sh
