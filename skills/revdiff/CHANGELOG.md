@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+### Changed
+### Fixed
+### Removed
+
+---
+
+## [0.2.0] — 2026-12-27
+
+### Added
 
 - codex platform (`platforms/codex/`): codex-flavored `SKILL.md` with the
   frontmatter fields codex reads (`when_to_use`, `allowed-tools`) and the shared
@@ -44,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - quiet-proactive mode from `SKILL.md` step 2 (opening the overlay without
   `--follow` and saying one line): the overlay never opens on the agent's own
   initiative anymore
+
 
 ---
 
